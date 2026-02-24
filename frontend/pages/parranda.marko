@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>${input.parranda.titulo || 'Parranda'} | The Accordion Digital Muse</title>
+  <link rel="stylesheet" href="/css/theme.css"/>
+</head>
+<body>
+  <header>
+    <h1 class="titulo-festival"><img src="/img/sombrero.png" alt="" class="titulo-sombrero"/> The Accordion Digital Muse</h1>
+    <p>Preservando el legado de juglares y parrandas vallenatas</p>
+    <nav class="nav-principal">
+      <a href="/">Inicio</a> |
+      <span class="nav-admin">Administración: <a href="/juglares">Juglares</a> · <a href="/composiciones">Composiciones</a> · <a href="/parrandas">Parrandas</a></span> |
+      <a href="/login">Entrar</a> |
+      <a href="/register">Registrarse</a>
+    </nav>
+  </header>
+  <main>
+    <h2>${input.parranda.titulo || 'Parranda'}</h2>
+    <p class="descripcion">${input.parranda.descripcion || ''}</p>
+    <div class="parranda-youtube" if=input.parranda.youtube_url || input.parranda.youtube_video_id>
+      <h3>Ver en YouTube</h3>
+      <div class="yt-embed" if=input.parranda.youtube_video_id>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/${input.parranda.youtube_video_id}" title="YouTube" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p if=input.parranda.youtube_url><a href="${input.parranda.youtube_url}" target="_blank" rel="noopener">Abrir en YouTube</a></p>
+    </div>
+    <ul class="parranda-items">
+      <for|item| of=input.items>
+        <li class="parranda-item">
+          <strong>${item.composicion_titulo || item.titulo || 'Canción'}</strong>
+          <p class="anecdota">${item.anecdota}</p>
+          <if(item.audio_url)>
+            <visualizador-fuelle audio-url=item.audio_url/>
+          </if>
+        </li>
+      </for>
+    </ul>
+    <section class="parranda-comentarios">
+      <h3>Comentarios</h3>
+      <div id="comentarios-list" class="comentarios-list"></div>
+      <form id="form-comentario" class="form-comentario">
+        <textarea name="texto" rows="3" placeholder="Escribe un comentario..." required></textarea>
+        <p class="comentario-aviso">Debes <a href="/login">iniciar sesión</a> para comentar.</p>
+        <button type="submit" class="btn-primario" id="btn-comentario" style="display:none;">Enviar comentario</button>
+      </form>
+    </section>
+  </main>
+  <script>
+  (function(){
+    var parrandaId = ${input.parranda.id};
+    var apiBase = '';
+    var listEl = document.getElementById('comentarios-list');
+    var form = document.getElementById('form-comentario');
+    var btn = document.getElementById('btn-comentario');
+    var aviso = form && form.querySelector('.comentario-aviso');
+    var token = typeof localStorage !== 'undefined' && localStorage.getItem('token');
+    if (token && aviso) aviso.style.display = 'none';
+    if (token && btn) btn.style.display = 'inline-block';
+    function loadComentarios() {
+      if (!listEl) return;
+      fetch(apiBase + '/api/comentarios?parranda_id=' + encodeURIComponent(parrandaId))
+        .then(function(r) { return r.json(); })
+        .then(function(arr) {
+          if (!Array.isArray(arr)) return;
+          if (arr.length === 0) { listEl.innerHTML = '<p class="sin-comentarios">Aún no hay comentarios.</p>'; return; }
+          listEl.innerHTML = '<ul class="comentarios-lista">' + arr.map(function(c) {
+            return '<li class="comentario-item"><p class="comentario-texto">' + (c.texto || '').replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</p></li>';
+          }).join('') + '</ul>';
+        })
+        .catch(function() { listEl.innerHTML = '<p class="sin-comentarios">No se pudieron cargar los comentarios.</p>'; });
+    }
+    loadComentarios();
+    if (form && token) {
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var texto = (form.texto || form.querySelector('[name=texto]')).value;
+        if (!texto || !texto.trim()) return;
+        fetch(apiBase + '/api/comentarios', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+          body: JSON.stringify({ parranda_id: parseInt(parrandaId, 10), texto: texto.trim() })
+        }).then(function(r) {
+          if (r.ok) { (form.texto || form.querySelector('[name=texto]')).value = ''; loadComentarios(); }
+          else r.json().then(function(d) { alert(d.error || 'Error al enviar'); });
+        }).catch(function() { alert('Error de conexión'); });
+      });
+    }
+  })();
+  </script>
+</body>
+</html>

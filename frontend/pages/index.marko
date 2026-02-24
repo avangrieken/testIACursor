@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>${input.title} | Juglares y Parrandas Vallenatas</title>
+  <link rel="stylesheet" href="/css/theme.css"/>
+</head>
+<body>
+  <header>
+    <h1 class="titulo-festival"><img src="/img/sombrero.png" alt="" class="titulo-sombrero"/> The Accordion Digital Muse</h1>
+    <p>Preservando el legado de juglares y parrandas vallenatas</p>
+    <nav class="nav-principal">
+      <a href="/">Inicio</a> |
+      <span class="nav-admin">Administración: <a href="/juglares">Juglares</a> · <a href="/composiciones">Composiciones</a> · <a href="/parrandas">Parrandas</a></span> |
+      <a href="/login">Entrar</a> |
+      <a href="/register">Registrarse</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Inicio</h2>
+
+    <section class="inicio-juglares">
+      <h3>Juglares</h3>
+      <p>Elige un juglar para ver sus composiciones:</p>
+      <ul class="juglares-inicio" if=input.juglares && input.juglares.length>
+        <li for="j in input.juglares">
+          <img class="juglar-img" src="${j.imagen_url}" alt="${j.nombre}" if=j.imagen_url/>
+          <a href="/juglares/${j.id}">${j.nombre}</a><em if=j.apodo> ${j.apodo}</em>
+        </li>
+      </ul>
+      <p class="backend-note" if=input.juglares && input.juglares.length === 0>No hay juglares. <a href="/juglares">Administrar juglares</a> para crear.</p>
+    </section>
+
+    <section class="inicio-parrandas">
+      <h3>Parrandas</h3>
+      <p>Las parrandas son colecciones donde puedes registrar <strong>notas, anécdotas y detalles</strong> ligados a las composiciones y juglares. Entra en una parranda para ver o editar su contenido.</p>
+      <ul class="parrandas-inicio" if=input.parrandas && input.parrandas.length>
+        <li class="parranda-inicio-item" for="p in input.parrandas">
+          <a href="/parranda/${p.id}">${p.titulo || 'Parranda'}</a>
+          <span class="parranda-desc" if=p.descripcion>${p.descripcion.length > 120 ? p.descripcion.slice(0, 120) + '…' : p.descripcion}</span>
+          · <a href="/parranda/${p.id}" class="btn-link">Ver notas y detalles</a>
+        </li>
+      </ul>
+      <p class="backend-note" if=input.parrandas && input.parrandas.length === 0>No hay parrandas. <a href="/parrandas">Crear parranda</a> para añadir notas y detalles ligados a juglares y composiciones.</p>
+    </section>
+
+    <h2>Visualizador de Fuelle</h2>
+    <div class="visualizador-fuelle" id="visualizador-fuelle-mount">
+      <div class="fuelle-container">
+        <div id="fuelle" class="fuelle" style="transform: scaleX(1)"></div>
+      </div>
+      <audio id="audio-fuelle" class="audio" controls preload="metadata" src="${input.audioUrl}"></audio>
+    </div>
+    <script>window.AUDIO_FUELLE_FALLBACK_URL='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';</script>
+    <script src="/js/visualizador-fuelle.js"></script>
+  </main>
+</body>
+</html>

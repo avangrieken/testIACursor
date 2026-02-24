@@ -1,0 +1,423 @@
+/**
+ * The Accordion Digital Muse — Folclor vallenato + estilos modernos
+ * Fondo: acordeón. Paleta cálida, patrones inspirados en sombrero vueltiao
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bungee&family=Luckiest+Guy&family=Plus+Jakarta+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+:root {
+  --naranja: #E85D04;
+  --amarillo: #F4A261;
+  --naranja-oscuro: #BC3908;
+  --dorado: #FFD166;
+  --crema: #FFF8F0;
+  --crema-oscuro: #F5E6D3;
+  --texto-oscuro: #2C1810;
+  --sombra: rgba(44, 24, 16, 0.08);
+  --sombra-fuerte: rgba(44, 24, 16, 0.15);
+  --font-festival: 'Luckiest Guy', cursive;
+  --font-bungee: 'Bungee', cursive;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --radio: 12px;
+  --radio-grande: 20px;
+}
+
+/* ---- Fondo: acordeón + gradiente y patrón folclórico ---- */
+body {
+  font-family: var(--font-body);
+  color: var(--texto-oscuro);
+  margin: 0;
+  min-height: 100vh;
+  background:
+    /* Capa superior: gradiente cálido semitransparente para que se vea el acordeón */
+    linear-gradient(165deg, rgba(255,248,240,0.94) 0%, rgba(245,230,211,0.92) 40%, rgba(255,228,201,0.88) 70%, rgba(244,162,97,0.25) 100%),
+    /* Patrón tipo vueltiao: rayas diagonales suaves */
+    repeating-linear-gradient(105deg, transparent, transparent 2px, rgba(232, 93, 4, 0.04) 2px, rgba(232, 93, 4, 0.04) 4px),
+    repeating-linear-gradient(75deg, transparent, transparent 2px, rgba(244, 162, 97, 0.05) 2px, rgba(244, 162, 97, 0.05) 4px),
+    /* Acordeón al fondo, centrado */
+    url('/img/acordeon-fondo.svg') center center / 85vmin no-repeat,
+    /* Base */
+    linear-gradient(160deg, #FFF8F0 0%, #F5E6D3 50%, #FFE4C9 100%);
+  background-attachment: fixed, scroll, scroll, fixed, fixed;
+}
+
+/* Contenedor principal: tarjeta moderna sobre el fondo */
+main {
+  max-width: 900px;
+  margin: 0 auto 3rem;
+  padding: 2rem;
+  background: rgba(255, 248, 240, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: var(--radio-grande);
+  box-shadow: 0 8px 32px var(--sombra), 0 0 0 1px rgba(232, 93, 4, 0.06);
+  position: relative;
+}
+
+/* Cabecera: barra con estilo folclórico */
+header {
+  background: linear-gradient(135deg, rgba(232, 93, 4, 0.95) 0%, rgba(188, 57, 8, 0.98) 100%);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px var(--sombra-fuerte);
+  border-bottom: 4px solid var(--dorado);
+}
+
+header p {
+  margin: 0.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--crema);
+  opacity: 0.95;
+  font-weight: 500;
+}
+
+h1, h2, .titulo-festival {
+  font-family: var(--font-festival);
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0,0,0,0.2), 0 0 20px rgba(255,209,102,0.3);
+  margin: 0;
+  letter-spacing: 0.02em;
+}
+
+.titulo-festival .titulo-sombrero {
+  width: auto;
+  height: 2.4rem;
+  vertical-align: middle;
+  margin-right: 0.5rem;
+  filter: drop-shadow(1px 1px 2px rgba(0,0,0,0.25));
+}
+
+h2 {
+  color: var(--naranja-oscuro);
+  text-shadow: 1px 1px 0 var(--dorado);
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 700;
+  color: var(--naranja-oscuro);
+  margin: 1rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+a {
+  color: var(--naranja);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover {
+  color: var(--naranja-oscuro);
+}
+
+/* Navegación: limpia y moderna */
+nav { margin-top: 0.75rem; }
+nav a { margin-right: 0.25rem; }
+.nav-principal {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  font-size: 0.9rem;
+}
+.nav-principal a {
+  color: var(--dorado);
+  font-weight: 600;
+}
+.nav-principal a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.nav-admin {
+  font-weight: 700;
+  color: rgba(255,255,255,0.95);
+}
+.nav-admin a { color: var(--dorado); }
+
+/* Botones */
+.btn-primario {
+  font-family: var(--font-body);
+  font-weight: 700;
+  background: linear-gradient(180deg, var(--dorado), #E6B84D);
+  color: var(--texto-oscuro);
+  border: none;
+  border-radius: var(--radio);
+  padding: 0.6rem 1.25rem;
+  cursor: pointer;
+  box-shadow: 0 2px 8px var(--sombra);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primario:hover {
+  background: linear-gradient(180deg, var(--naranja), var(--naranja-oscuro));
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px var(--sombra-fuerte);
+}
+
+.btn-link {
+  color: var(--naranja);
+  text-decoration: underline;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+  padding: 0;
+}
+.btn-link:hover { color: var(--naranja-oscuro); }
+.btn-eliminar { color: #c00; }
+
+/* Formularios: alineación consistente de campos (label arriba, input abajo, mismo ancho) */
+.form-auth,
+.form-crud {
+  max-width: 32rem;
+}
+
+.form-auth label,
+.form-crud label {
+  display: block;
+  margin: 1rem 0 0;
+}
+
+.form-auth label:first-of-type,
+.form-crud label:first-of-type {
+  margin-top: 0;
+}
+
+.form-auth input,
+.form-auth select,
+.form-auth textarea,
+.form-crud input,
+.form-crud select,
+.form-crud textarea {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0.35rem 0 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  border: 1px solid var(--crema-oscuro);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  box-sizing: border-box;
+}
+
+.form-auth input:focus,
+.form-crud input:focus,
+.form-crud select:focus,
+.form-crud textarea:focus {
+  outline: none;
+  border-color: var(--naranja);
+  box-shadow: 0 0 0 2px rgba(232, 93, 4, 0.2);
+}
+
+.form-crud textarea {
+  min-height: 5rem;
+  resize: vertical;
+}
+
+.form-crud input[type="file"] {
+  padding: 0.4rem 0;
+  font-size: 0.9rem;
+}
+
+.form-crud .imagen-actual { margin: 1rem 0 0; font-size: 0.95rem; }
+.form-crud .imagen-actual img { border-radius: 8px; border: 2px solid var(--naranja); box-shadow: 0 2px 8px var(--sombra); }
+.form-crud button, .form-crud .btn-link { margin-right: 0.5rem; margin-top: 1.25rem; }
+.form-auth button { margin-top: 1rem; }
+.error { color: #c00; margin-top: 0.5rem; }
+
+/* Listas y tarjetas */
+.crud-list { list-style: none; padding: 0; }
+.crud-item {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radio);
+  background: rgba(255,248,240,0.7);
+  border: 1px solid rgba(232, 93, 4, 0.15);
+  display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;
+  transition: box-shadow 0.2s ease;
+}
+.crud-item:hover { box-shadow: 0 4px 12px var(--sombra); }
+.crud-item .btn-link { margin-left: 0.5rem; font-size: 0.9rem; }
+
+/* Composiciones: reproductor en lista */
+.comp-item { flex-direction: column; align-items: stretch; }
+.comp-item-head { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.comp-item-audio { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid rgba(232, 93, 4, 0.15); }
+.comp-audio-player { width: 100%; max-width: 400px; height: 36px; border-radius: 18px; border: 1px solid rgba(232, 93, 4, 0.25); }
+.form-crud .audio-actual { margin: 0.75rem 0; }
+.form-crud .audio-actual audio { max-width: 100%; margin-top: 0.25rem; }
+
+/* Detalle de composición (ver y reproducir) */
+.comp-detail-audio { margin: 1.5rem 0; padding: 1rem; background: linear-gradient(145deg, rgba(245,230,211,0.4), rgba(255,248,240,0.6)); border-radius: var(--radio); border: 2px solid rgba(232, 93, 4, 0.2); }
+.comp-detail-audio .comp-audio-player { width: 100%; max-width: 480px; height: 40px; margin-top: 0.5rem; }
+.comp-detail-letra { margin: 1.5rem 0; }
+.letra-texto { white-space: pre-wrap; font-family: var(--font-body); line-height: 1.6; padding: 1rem; background: rgba(0,0,0,0.03); border-radius: var(--radio); overflow-x: auto; }
+
+.parranda-items { list-style: none; padding: 0; }
+.parranda-item {
+  border: 2px solid rgba(232, 93, 4, 0.25);
+  border-radius: var(--radio);
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+  background: linear-gradient(135deg, rgba(255,248,240,0.9), rgba(245,230,211,0.6));
+  box-shadow: 0 2px 8px var(--sombra);
+}
+.parranda-item .anecdota { color: var(--texto-oscuro); font-style: italic; }
+.descripcion { color: #555; line-height: 1.5; }
+.parranda-youtube { margin: 1.5rem 0; padding: 1rem; background: linear-gradient(145deg, rgba(245,230,211,0.4), rgba(255,248,240,0.6)); border-radius: var(--radio); border: 2px solid rgba(232, 93, 4, 0.2); }
+.parranda-youtube h3 { margin-top: 0; }
+.yt-embed { position: relative; width: 100%; max-width: 560px; padding-bottom: 56.25%; height: 0; overflow: hidden; }
+.yt-embed iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+.parranda-comentarios { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px dashed rgba(232, 93, 4, 0.25); }
+.parranda-comentarios h3 { margin-top: 0; }
+.comentarios-list { margin: 1rem 0; }
+.comentarios-lista { list-style: none; padding: 0; }
+.comentario-item { padding: 0.75rem 1rem; margin-bottom: 0.5rem; background: rgba(255,248,240,0.8); border-radius: var(--radio); border-left: 4px solid var(--naranja); }
+.comentario-texto { margin: 0; white-space: pre-wrap; word-break: break-word; }
+.sin-comentarios { color: #666; font-style: italic; }
+
+.form-comentario {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 28rem;
+  margin-top: 1rem;
+}
+.form-comentario textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+  border: 1px solid var(--crema-oscuro);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 4.5rem;
+  box-sizing: border-box;
+}
+.form-comentario textarea:focus {
+  outline: none;
+  border-color: var(--naranja);
+  box-shadow: 0 0 0 2px rgba(232, 93, 4, 0.2);
+}
+.form-comentario .comentario-aviso { font-size: 0.9rem; color: #666; margin: 0.5rem 0 0; }
+.form-comentario button {
+  margin-top: 0.75rem;
+  align-self: flex-start;
+}
+
+.backend-note {
+  font-size: 0.95rem;
+  color: var(--texto-oscuro);
+  margin: 0.75rem 0;
+  padding: 1rem 1.25rem;
+  background: rgba(255,248,240,0.95);
+  border: 2px solid rgba(232, 93, 4, 0.2);
+  border-radius: var(--radio);
+  box-shadow: 0 2px 8px var(--sombra);
+}
+.backend-note code { background: rgba(0,0,0,0.06); padding: 0.2rem 0.5rem; border-radius: 6px; font-weight: bold; }
+
+/* ---- Inicio: juglares como tarjetas folclóricas ---- */
+.inicio-juglares {
+  margin: 1.5rem 0;
+  padding: 1.25rem 0;
+  border-bottom: 2px dashed rgba(232, 93, 4, 0.2);
+}
+.inicio-juglares h3 { margin-top: 0; }
+
+.inicio-parrandas { margin: 1.5rem 0; padding: 1.25rem 0; border-bottom: 2px dashed rgba(232, 93, 4, 0.2); }
+.inicio-parrandas h3 { margin-top: 0; }
+.inicio-parrandas > p { margin: 0.5rem 0 1rem; line-height: 1.5; color: var(--texto-oscuro); }
+.parrandas-inicio { list-style: none; padding: 0; }
+.parranda-inicio-item { padding: 0.75rem 0; border-bottom: 1px solid rgba(232, 93, 4, 0.12); }
+.parranda-inicio-item:last-child { border-bottom: none; }
+.parranda-inicio-item a:first-of-type { font-weight: 700; }
+.parranda-desc { display: block; margin-top: 0.25rem; font-size: 0.9rem; color: #555; }
+
+.juglares-inicio {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.juglares-inicio li {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: linear-gradient(135deg, rgba(255,248,240,0.95), rgba(245,230,211,0.5));
+  border-radius: var(--radio);
+  border: 2px solid rgba(232, 93, 4, 0.15);
+  box-shadow: 0 4px 12px var(--sombra);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.juglares-inicio li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--sombra-fuerte);
+  border-color: rgba(232, 93, 4, 0.3);
+}
+.juglares-inicio li a { font-weight: 700; font-size: 1.05rem; }
+.juglares-inicio .juglar-img {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid var(--naranja);
+  box-shadow: 0 2px 8px var(--sombra);
+}
+
+.composiciones-juglar { list-style: disc; padding-left: 1.5rem; }
+.composiciones-juglar li { padding: 0.25rem 0; }
+.biografia { max-width: 60em; line-height: 1.6; }
+
+/* ---- Visualizador de Fuelle ---- */
+.visualizador-fuelle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: linear-gradient(145deg, rgba(245,230,211,0.4), rgba(255,248,240,0.6));
+}
+
+.visualizador-fuelle .audio-fuelle-now {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--marron);
+  font-weight: 500;
+}
+
+.visualizador-fuelle .audio-fuelle-now-label {
+  color: var(--naranja);
+  margin-right: 0.35rem;
+}
+
+.fuelle-container { width: 200px; height: 80px; display: flex; align-items: center; justify-content: center; }
+.fuelle {
+  width: 120px; height: 60px;
+  transform-origin: center center;
+  will-change: transform;
+  background: repeating-linear-gradient(90deg, var(--naranja) 0, var(--naranja) 4px, var(--dorado) 4px, var(--dorado) 8px);
+  border-radius: 10px;
+  box-shadow: inset 0 2px 6px rgba(255,209,102,0.4), 0 4px 12px var(--sombra);
+}
+.visualizador-fuelle .audio {
+  width: 100%;
+  max-width: 420px;
+  height: 44px;
+  border-radius: 22px;
+  border: 2px solid rgba(232, 93, 4, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+  main { padding: 1.25rem; margin: 0 0.5rem 2rem; }
+  .juglares-inicio { grid-template-columns: 1fr; }
+  header { padding: 1rem; }
+  .nav-principal { font-size: 0.85rem; word-break: break-word; }
+}

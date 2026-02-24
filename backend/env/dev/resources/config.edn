@@ -1,0 +1,6 @@
+{:dev true
+ :http-port 3000
+ :host "0.0.0.0"
+ :voltdb-hosts "localhost"
+ :voltdb-enabled false
+ :jwt-secret "dev-secret-change-in-prod"}

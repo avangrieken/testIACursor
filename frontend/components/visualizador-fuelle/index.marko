@@ -1,0 +1,66 @@
+class {
+  onCreate() {
+    this.state = { scaleX: 1 };
+  }
+  onMount() {
+    const audio = document.getElementById('audio-fuelle');
+    const fuelle = document.getElementById('fuelle');
+    if (!audio || !fuelle) return;
+
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = ctx.createMediaElementSource(audio);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = 0.8;
+    src.connect(analyser);
+    analyser.connect(ctx.destination);
+
+    const bufferLength = analyser.frequencyBinCount;
+    const dataArray = new Uint8Array(bufferLength);
+
+    const BASS_BINS = 12; // primeros bins ≈ bajos
+    const MIN_SCALE = 0.85;
+    const MAX_SCALE = 1.25;
+
+    const tick = () => {
+      analyser.getByteFrequencyData(dataArray);
+      let sum = 0;
+      for (let i = 0; i < BASS_BINS; i++) sum += dataArray[i];
+      const avg = sum / BASS_BINS;
+      const normalized = Math.min(1, avg / 128);
+      const scaleX = MIN_SCALE + normalized * (MAX_SCALE - MIN_SCALE);
+      this.state.scaleX = scaleX;
+      this.forceUpdate();
+      this._raf = requestAnimationFrame(tick);
+    };
+
+    audio.addEventListener('play', () => {
+      if (ctx.state === 'suspended') ctx.resume();
+      tick();
+    });
+    audio.addEventListener('pause', () => {
+      if (this._raf) cancelAnimationFrame(this._raf);
+      this.state.scaleX = 1;
+      this.forceUpdate();
+    });
+    audio.addEventListener('ended', () => {
+      if (this._raf) cancelAnimationFrame(this._raf);
+      this.state.scaleX = 1;
+      this.forceUpdate();
+    });
+  }
+  onDestroy() {
+    if (this._raf) cancelAnimationFrame(this._raf);
+  }
+}
+
+<div class="visualizador-fuelle">
+  <div class="fuelle-container">
+    <div
+      id="fuelle"
+      class="fuelle"
+      style={"transform": "scaleX(" + state.scaleX + ")"}
+    />
+  </div>
+  <audio id="audio-fuelle" class="audio" controls src=input.audioUrl />
+</div>

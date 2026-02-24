@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Registrarse | The Accordion Digital Muse</title>
+  <link rel="stylesheet" href="/css/theme.css"/>
+</head>
+<body>
+  <header>
+    <h1 class="titulo-festival"><img src="/img/sombrero.png" alt="" class="titulo-sombrero"/> The Accordion Digital Muse</h1>
+    <p>Preservando el legado de juglares y parrandas vallenatas</p>
+    <nav class="nav-principal">
+      <a href="/">Inicio</a> |
+      <span class="nav-admin">Administración: <a href="/juglares">Juglares</a> · <a href="/composiciones">Composiciones</a> · <a href="/parrandas">Parrandas</a></span> |
+      <a href="/login">Entrar</a> |
+      <a href="/register">Registrarse</a>
+    </nav>
+  </header>
+  <main>
+    <h2>Registrarse</h2>
+    <p>Registro obligatorio para crear parrandas, comentar y reaccionar.</p>
+    <form id="form-register" class="form-auth">
+      <label>Nombre <input type="text" name="nombre" required/></label>
+      <label>Email <input type="email" name="email" required/></label>
+      <label>Contraseña <input type="password" name="password" required/></label>
+      <button type="submit" class="btn-primario">Crear cuenta</button>
+    </form>
+    <p id="register-error" class="error" style="display:none;"></p>
+  </main>
+  <script>
+    (function() {
+      var form = document.getElementById('form-register');
+      var apiBase = input.apiBase || 'http://localhost:3000';
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var fd = new FormData(form);
+        fetch(apiBase + '/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre: fd.get('nombre'), email: fd.get('email'), password: fd.get('password') })
+        }).then(function(r) {
+          return r.json().then(function(data) {
+            if (r.ok) {
+              window.location.href = '/login';
+            } else {
+              document.getElementById('register-error').textContent = data.error || 'Error al registrarse';
+              document.getElementById('register-error').style.display = 'block';
+            }
+          });
+        }).catch(function() {
+          document.getElementById('register-error').textContent = 'No se pudo conectar con la API.';
+          document.getElementById('register-error').style.display = 'block';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

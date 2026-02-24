@@ -1,0 +1,44 @@
+/* Visualizador Fuelle: textura de fuelle de acordeón que reacciona a los bajos */
+.visualizador-fuelle {
+  --color-naranja: #FF8C00;
+  --color-amarillo: #FFD700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.fuelle-container {
+  width: 200px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 200px;
+}
+
+.fuelle {
+  width: 120px;
+  height: 60px;
+  transform-origin: center center;
+  will-change: transform;
+  /* Textura de fuelle: rayas horizontales simulando pliegues */
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-naranja) 0px,
+    var(--color-naranja) 4px,
+    var(--color-amarillo) 4px,
+    var(--color-amarillo) 8px
+  );
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 4px rgba(255, 215, 0, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.audio {
+  width: 100%;
+  max-width: 400px;
+  height: 40px;
+}
